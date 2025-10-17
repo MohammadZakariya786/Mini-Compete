@@ -1,0 +1,56 @@
+// Specify the database connection
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Prisma Client generator
+generator client {
+  provider = "prisma-client-js"
+}
+
+
+model User {
+  id          Int       @id @default(autoincrement())
+  name        String
+  email       String    @unique
+  password    String
+  role        String
+  registrations Registration[]
+}
+
+model Competition {
+  id          Int       @id @default(autoincrement())
+  title       String
+  description String
+  capacity    Int
+  regDeadline DateTime
+  registrations Registration[]
+}
+
+model Registration {
+  id            Int       @id @default(autoincrement())
+  user          User      @relation(fields: [userId], references: [id])
+  userId        Int
+  competition   Competition @relation(fields: [competitionId], references: [id])
+  competitionId Int
+  createdAt     DateTime  @default(now())
+  confirmed     Boolean   @default(false)
+}
+
+model MailBox {
+  id      Int      @id @default(autoincrement())
+  userId  Int
+  to      String
+  subject String
+  body    String
+  sentAt  DateTime @default(now())
+}
+
+model FailedJob {
+  id        Int      @id @default(autoincrement())
+  jobName   String
+  jobId     String
+  error     String
+  createdAt DateTime @default(now())
+}

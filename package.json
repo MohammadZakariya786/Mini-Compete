@@ -1,0 +1,42 @@
+{
+  "name": "mini-compete",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd apps/backend && npm run start:dev",
+    "dev:frontend": "cd apps/frontend && npm run dev",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "check-types": "turbo run check-types"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "prettier": "^3.6.2",
+    "turbo": "^2.5.8",
+    "typescript": "5.9.2"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "npm@10.9.2",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "dependencies": {
+    "@nestjs/bull": "^11.0.4",
+    "@nestjs/config": "^4.0.2",
+    "@nestjs/jwt": "^11.0.1",
+    "@nestjs/schedule": "^6.0.1",
+    "@nestjs/typeorm": "^11.0.0",
+    "axios": "^1.12.2",
+    "bcrypt": "^6.0.0",
+    "bullmq": "^5.61.0",
+    "ioredis": "^5.8.1",
+    "jwt-decode": "^4.0.0",
+    "pg": "^8.16.3",
+    "react-hook-form": "^7.65.0",
+    "typeorm": "^0.3.27"
+  }
+}
